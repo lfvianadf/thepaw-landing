@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Fontes self-hosted — woff2 apenas (todos os navegadores-alvo).
+   DxLactos: títulos e logo-type. Poppins: corpo, botões, labels.
+--------------------------------------------------------------- */
+@font-face {
+  font-family: "DxLactos";
+  src: url("/fonts/DxLactos-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DxLactos";
+  src: url("/fonts/DxLactos-Ultra.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DxLactos Expanded";
+  src: url("/fonts/DxLactos-Expanded.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   Tokens da marca — estas são as únicas cores do projeto.
+--------------------------------------------------------------- */
+@theme {
+  --color-azul: #0052cc;
+  --color-navy: #003d99;
+  --color-azul-medio: #5fa6ed;
+  --color-azul-suave: #c0d9f8;
+  --color-gelo: #f4f5f7;
+  --color-texto: #444441;
+  --color-coral: #f4644d;
+
+  --font-display: "DxLactos", ui-sans-serif, system-ui, sans-serif;
+  --font-expanded: "DxLactos Expanded", "DxLactos", ui-sans-serif, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-gelo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Foco visível em toda a página, sempre em coral sobre qualquer fundo. */
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-azul-suave);
+    color: var(--color-navy);
+  }
+}
+
+@layer components {
+  /* Linha-guia de caderno: atravessa a seção inteira, o conteúdo se apoia nela. */
+  .guia {
+    position: relative;
+  }
+  .guia::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-azul-suave);
+  }
+
+  /* Anotação manuscrita-editorial com linha de chamada em coral. */
+  .anotacao {
+    font-family: var(--font-expanded);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--color-navy);
+    position: relative;
+    padding-left: 2.25rem;
+  }
+  .anotacao::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 1.75rem;
+    height: 1px;
+    background: var(--color-coral);
+  }
+
+  /* Anel de progresso do perfil — preenche quando entra na viewport. */
+  .anel {
+    stroke-dasharray: 339.292;
+    stroke-dashoffset: 339.292;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .visivel .anel {
+    stroke-dashoffset: 67.858; /* 80% preenchido */
+  }
+
+  /* Entrada suave por seção, sem paralaxe nem exagero. */
+  .surge {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .visivel.surge,
+  .visivel .surge {
+    opacity: 1;
+    transform: none;
+  }
+  .visivel .surge:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+  .visivel .surge:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surge {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .anel {
+    stroke-dashoffset: 67.858 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
